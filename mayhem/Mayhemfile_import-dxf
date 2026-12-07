@@ -1,0 +1,10 @@
+project: savantenvs/solvespace
+target: import-dxf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/import-dxf/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/bin/fuzz_import_dxf
+    libfuzzer: true
+    timeout: 10
