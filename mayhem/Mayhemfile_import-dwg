@@ -1,0 +1,10 @@
+project: savantenvs/solvespace
+target: import-dwg
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/import-dwg/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/bin/fuzz_import_dwg
+    libfuzzer: true
+    timeout: 10

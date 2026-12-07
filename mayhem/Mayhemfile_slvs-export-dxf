@@ -1,0 +1,10 @@
+project: savantenvs/solvespace
+target: slvs-export-dxf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/slvs-export-dxf/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/bin/fuzz_slvs_export_dxf
+    libfuzzer: true
+    timeout: 10
